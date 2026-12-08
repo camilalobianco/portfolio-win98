@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://unpkg.com/98.css@0.1.20/dist/98.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style/welcome.css') }}">
+    <title>Error</title>
+</head>
+<body>
+    <script>
+        const centerX = Math.max(50, (window.innerWidth / 2)-200);
+        const centerY = Math.max(50, (window.innerHeight / 2)-150);
+        
+        let lastX = centerX;
+        let lastY = centerY;
+        let windowCount = 0;
+        const totalWindows = 7;
+        
+        function createErrorWindow() {
+            windowCount++;
+            const win = document.createElement('div');
+            win.className = 'error-window window';
+
+            lastX += 20;
+            lastY += 20;
+
+            if (lastX > window.innerWidth - 400) lastX = centerX;
+            if (lastY > window.innerHeight - 300) lastY = centerY;
+
+            win.style.left = `${lastX}px`;
+            win.style.top = `${lastY}px`;
+
+            win.innerHTML = `
+                <div class="title-bar">
+                    <div class="title-bar-text">Erro</div>
+                    <div class="title-bar-controls">
+                        <button aria-label="Close"></button>
+                    </div>
+                </div>
+                <div class="window-body">
+                    <div class="error-message">
+                        <img src="/img/icons/msg_warning-2.png" alt="Aviso" width="32" height="32">
+                        <p>Wrong answer, try again</p>
+                    </div>
+                    <div class="error-button">
+                        <button onclick="window.location.href='/'">Return</button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(win);
+            makeDraggable(win);
+        }
+
+        function makeDraggable(element) {
+            let pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
+            element.querySelector('.title-bar').onmousedown = dragMouseDown;
+
+            function dragMouseDown(e) {
+                e = e || window.event;
+                e.preventDefault();
+                pos3 = e.clientX;
+                pos4 = e.clientY;
+                document.onmouseup = closeDragElement;
+                document.onmousemove = elementDrag;
+            }
+
+            function elementDrag(e) {
+                e = e || window.event;
+                e.preventDefault();
+                pos1 = pos3 - e.clientX;
+                pos2 = pos4 - e.clientY;
+                pos3 = e.clientX;
+                pos4 = e.clientY;
+                element.style.top = (element.offsetTop - pos2) + "px";
+                element.style.left = (element.offsetLeft - pos1) + "px";
+            }
+
+            function closeDragElement() {
+                document.onmouseup = null;
+                document.onmousemove = null;
+            }
+        }
+
+        window.onload = function() {
+            for(let i = 0; i < 7; i++) {
+                setTimeout(() => createErrorWindow(), i * 100);
+            }
+        }
+    </script>
+</body>
+</html> 

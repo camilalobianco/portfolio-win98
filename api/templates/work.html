@@ -1,0 +1,146 @@
+{% extends 'base.html' %}
+
+{% block title %}Currículo — Camila Lobianco{% endblock %}
+
+{% block head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='style/work.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style/footer.css') }}">
+{% endblock %}
+
+{% block body %}
+    <main>
+        <div class="window cv-window">
+            <div class="title-bar">
+                <div class="title-bar-text">Camila Lobianco — Currículo</div>
+                <div class="title-bar-controls">
+                    <button aria-label="Minimize" onclick="minimizeWork()"></button>
+                    <button aria-label="Maximize"></button>
+                    <button aria-label="Close" onclick="closeWork()"></button>
+                </div>
+            </div>
+            <div class="window-body">
+                <div class="cv-toolbar">
+                    <span class="cv-toolbar-label">Idioma / Language:</span>
+                    <button type="button" class="lang-btn active" data-lang="pt" onclick="setLang('pt')">Português</button>
+                    <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
+                    <button type="button" class="print-btn" onclick="window.print()">
+                        <span class="cv-l-pt">Salvar PDF</span><span class="cv-l-en" hidden>Save as PDF</span>
+                    </button>
+                </div>
+
+                <div class="cv-scroll sunken-panel">
+                    {% for lang in ['pt', 'en'] %}
+                    <article class="cv-lang cv-{{ lang }}"{% if lang == 'en' %} hidden{% endif %}>
+                        <header class="cv-header">
+                            <h1 class="cv-name">{{ cv.name }}</h1>
+                            <p class="cv-role-title">{{ cv.title[lang] }}</p>
+                            <p class="cv-summary">{{ cv.summary[lang] }}</p>
+                            <p class="cv-links">
+                                <a href="https://linkedin.com/in/camilalobianco" target="_blank" rel="noopener">LinkedIn</a>
+                                <span class="sep">·</span>
+                                <a href="/post/contact">{{ 'Contato' if lang == 'pt' else 'Contact' }}</a>
+                                {# No PDF o link relativo não serve: imprime o endereço do site. #}
+                                <span class="print-only">{{ request.host_url }}</span>
+                            </p>
+                        </header>
+
+                        <section class="cv-section">
+                            <h2>{{ 'Experiência' if lang == 'pt' else 'Experience' }}</h2>
+                            {% for job in cv.experience %}
+                            <div class="cv-job">
+                                <div class="cv-job-head">
+                                    <span class="cv-job-role">{{ job.role[lang] }} — <strong>{{ job.company }}</strong></span>
+                                    <span class="cv-job-period">{{ job.period[lang] }}</span>
+                                </div>
+                                <ul>
+                                    {% for b in job.bullets[lang] %}<li>{{ b }}</li>{% endfor %}
+                                </ul>
+                            </div>
+                            {% endfor %}
+                        </section>
+
+                        <section class="cv-section">
+                            <h2>{{ 'Competências' if lang == 'pt' else 'Skills' }}</h2>
+                            <ul class="cv-skills">
+                                {% for g in cv.skills %}
+                                <li><strong>{{ g.group[lang] }}:</strong> {{ g['items'] }}</li>
+                                {% endfor %}
+                            </ul>
+                        </section>
+
+                        <section class="cv-section">
+                            <h2>{{ 'Formação' if lang == 'pt' else 'Education' }}</h2>
+                            <div class="cv-job">
+                                <div class="cv-job-head">
+                                    <span class="cv-job-role">{{ cv.education.degree[lang] }} — <strong>{{ cv.education.institution }}</strong></span>
+                                    <span class="cv-job-period">{{ cv.education.period[lang] }}</span>
+                                </div>
+                                <ul>
+                                    {% for it in cv.education['items'] %}<li>{{ it[lang] }}</li>{% endfor %}
+                                </ul>
+                            </div>
+                        </section>
+
+                        <section class="cv-section">
+                            <h2>{{ 'Prêmios' if lang == 'pt' else 'Awards' }}</h2>
+                            <ul>
+                                {% for a in cv.awards %}<li>{{ a[lang] }}</li>{% endfor %}
+                            </ul>
+                        </section>
+
+                        <section class="cv-section">
+                            <h2>{{ 'Idiomas' if lang == 'pt' else 'Languages' }}</h2>
+                            <ul>
+                                {% for l in cv.languages %}<li>{{ l[lang] }}</li>{% endfor %}
+                            </ul>
+                        </section>
+                    </article>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </main>
+{% endblock %}
+
+{% block scripts %}
+    <script>
+        // Alterna entre as versões PT e EN do currículo (ambas no DOM).
+        function setLang(lang) {
+            document.querySelectorAll('.cv-lang').forEach(function (el) {
+                el.hidden = !el.classList.contains('cv-' + lang);
+            });
+            document.querySelectorAll('.lang-btn').forEach(function (b) {
+                b.classList.toggle('active', b.dataset.lang === lang);
+            });
+            document.querySelectorAll('.cv-l-pt').forEach(function (el) { el.hidden = lang !== 'pt'; });
+            document.querySelectorAll('.cv-l-en').forEach(function (el) { el.hidden = lang !== 'en'; });
+            document.documentElement.lang = lang === 'en' ? 'en' : 'pt-br';
+        }
+
+        // /work?lang=en abre em inglês; /work?print=1 abre direto a caixa de
+        // impressão (o "Baixar CV (PDF)" da janela de boas-vindas usa isso).
+        (function () {
+            var q = new URLSearchParams(location.search);
+            if (q.get('lang') === 'en') setLang('en');
+            if (q.get('print') === '1') {
+                window.addEventListener('load', function () { setTimeout(function () { window.print(); }, 300); });
+            }
+        })();
+
+        // Janela-página "Work": minimiza/fecha como as outras (url /work).
+        function minimizeWork() {
+            const mp = JSON.parse(localStorage.getItem('minimizedPosts') || '[]');
+            if (!mp.some(function (p) { return p.url === '/work'; })) {
+                mp.push({ title: 'Currículo', path: 'work', url: '/work', cover: '' });
+                localStorage.setItem('minimizedPosts', JSON.stringify(mp));
+            }
+            window.location.href = '/desktop';
+        }
+
+        function closeWork() {
+            const mp = JSON.parse(localStorage.getItem('minimizedPosts') || '[]');
+            localStorage.setItem('minimizedPosts', JSON.stringify(mp.filter(function (p) { return p.url !== '/work'; })));
+            window.location.href = '/desktop';
+        }
+    </script>
+{% endblock %}

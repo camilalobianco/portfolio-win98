@@ -1,0 +1,132 @@
+{# Ícones do desktop: camada de fundo presente em TODAS as páginas (incluída no
+   base.html), atrás das janelas. Assim os ícones não "somem" ao abrir uma tela
+   como o Lofi Player — igual a um desktop do Windows de verdade. #}
+<div class="desktop-layer" aria-label="Área de trabalho">
+    <div class="icon-grid">
+        {# Ordem = a história profissional primeiro (currículo, projetos, quem
+           sou, contato); o lado pessoal (posts, Lofi Player) mora no My Computer. #}
+        <a href="/work" class="desktop-icon">
+            <img src="/img/icons/notepad_file-0.png" alt="Resume">
+            <span>Resume</span>
+        </a>
+
+        <a href="/projects" class="desktop-icon">
+            <img src="/img/icons/directory_closed-4.png" alt="Projects">
+            <span>Projects</span>
+        </a>
+
+        <a href="/post/about_me" class="desktop-icon">
+            <img src="/img/icons/users-2.png" alt="About Me">
+            <span>About Me</span>
+        </a>
+
+        <a href="/post/contact" class="desktop-icon">
+            <img src="/img/icons/msn_cool-4.png" alt="Contact">
+            <span>Contact</span>
+        </a>
+
+        <a href="/home" class="desktop-icon">
+            <img src="/img/icons/computer_explorer-5.png" alt="My Computer">
+            <span>My Computer</span>
+        </a>
+
+        <a href="javascript:void(0)" class="desktop-icon" onclick="launchIE()">
+            <img src="/img/icons/msie2-2.png" alt="Internet Explorer">
+            <span>Internet Explorer</span>
+        </a>
+    </div>
+</div>
+
+<script>
+    // Janela Win98 de "ainda não disponível" para features não implementadas.
+    // Disponível em todas as páginas porque os ícones vivem no base.html.
+    function showComingSoon(nome) {
+        const win = document.createElement('div');
+        win.className = 'window';
+        win.style.position = 'fixed';
+        win.style.top = '50%';
+        win.style.left = '50%';
+        win.style.transform = 'translate(-50%, -50%)';
+        win.style.width = '300px';
+        win.style.zIndex = '9999';
+
+        win.innerHTML = `
+            <div class="title-bar">
+                <div class="title-bar-text">${nome}</div>
+                <div class="title-bar-controls">
+                    <button aria-label="Close"></button>
+                </div>
+            </div>
+            <div class="window-body">
+                <div style="display: flex; align-items: center; gap: 14px;">
+                    <img src="/img/icons/msg_information-0.png" alt="Informação" width="32" height="32">
+                    <p style="margin: 0;">Esta função ainda não está disponível.</p>
+                </div>
+                <div style="margin-top: 16px; text-align: right;">
+                    <button type="button">OK</button>
+                </div>
+            </div>
+        `;
+
+        function fechar() { win.remove(); }
+        win.querySelector('.window-body button').onclick = fechar;
+        win.querySelector('.title-bar-controls button').onclick = fechar;
+
+        document.body.appendChild(win);
+    }
+
+    // Internet Explorer: abre o LinkedIn da Camila numa nova aba (no gesto do
+    // clique, pra não ser bloqueado) e mostra uma janela temática do IE
+    // "carregando" a página. Era o GitHub, que volta a ser opção quando o projeto
+    // público de dados estiver pronto (hoje o GitHub só tem estudos antigos).
+    function launchIE() {
+        const url = 'https://www.linkedin.com/in/camilalobianco';
+        const host = 'linkedin.com/in/camilalobianco';
+        const tab = window.open(url, '_blank', 'noopener');
+
+        const win = document.createElement('div');
+        win.className = 'window ie-window';
+        win.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:480px;max-width:92vw;z-index:9999;';
+        win.innerHTML = `
+            <div class="title-bar">
+                <div class="title-bar-text">
+                    <img src="/img/icons/msie2-2.png" width="16" height="16" alt="" style="vertical-align:-3px;margin-right:4px;">
+                    ${host} - Microsoft Internet Explorer
+                </div>
+                <div class="title-bar-controls"><button aria-label="Close"></button></div>
+            </div>
+            <div class="ie-toolbar">
+                <span class="ie-btn">&#8592; Back</span>
+                <span class="ie-btn">Forward &#8594;</span>
+                <span class="ie-btn">Stop</span>
+                <span class="ie-btn">Refresh</span>
+                <span class="ie-btn">Home</span>
+            </div>
+            <div class="ie-address">
+                <label>Address</label>
+                <div class="ie-url"><img src="/img/icons/msie2-2.png" width="14" height="14" alt=""> https://www.${host}</div>
+                <span class="ie-go">Go</span>
+            </div>
+            <div class="window-body ie-body">
+                <div class="ie-progress"><div class="ie-progress-bar"></div></div>
+                <p class="ie-status">Opening page https://www.${host}&#8230;</p>
+                <p class="ie-fallback" hidden>Se o LinkedIn não abriu numa nova aba,
+                    <a href="${url}" target="_blank" rel="noopener">clique aqui</a>.</p>
+            </div>
+            <div class="ie-statusbar">
+                <img src="/img/icons/msie2-2.png" width="12" height="12" alt="">
+                <span>Connecting to linkedin.com&#8230;</span>
+            </div>
+        `;
+        win.querySelector('.title-bar-controls button').onclick = () => win.remove();
+        document.body.appendChild(win);
+
+        setTimeout(() => {
+            if (!win.isConnected) return;
+            win.querySelector('.ie-progress').style.visibility = 'hidden';
+            win.querySelector('.ie-status').textContent = 'Done.';
+            win.querySelector('.ie-statusbar span').textContent = 'Done';
+            if (!tab) win.querySelector('.ie-fallback').hidden = false;
+        }, 1400);
+    }
+</script>

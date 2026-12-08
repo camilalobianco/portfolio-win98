@@ -1,0 +1,470 @@
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style/footer.css') }}">
+    <link rel="preload" href="{{ url_for('static', filename='fonts/Windows.woff2') }}" as="font" type="font/woff2" crossorigin>
+</head>
+
+<footer class="win98-footer">
+    <div class="footer-bar">
+        <a href="javascript:void(0)" class="start-button" id="start-button" role="button"
+           aria-haspopup="true" aria-expanded="false" tabindex="0">
+            <svg class="win-logo" width="16" height="16" viewBox="0 0 16 16" aria-label="Windows" role="img">
+                <path d="M1 2.5 L7 1.6 V7 H1 Z" fill="#f14e3b"/>
+                <path d="M8 1.5 L15 0.5 V7 H8 Z" fill="#54b948"/>
+                <path d="M1 8 H7 V13.4 L1 12.5 Z" fill="#3a8ed6"/>
+                <path d="M8 8 H15 V14.5 L8 13.5 Z" fill="#f6c700"/>
+            </svg>
+            <span>Start</span>
+        </a>
+        <div class="taskbar-divider"></div>
+        <div class="taskbar-items">
+            <div id="minimized-tabs"></div>
+        </div>
+        <span class="tray-credit">&copy; {{ current_year }} Camila Lobianco</span>
+        <div class="system-tray">
+            <span class="tray-clock" id="taskbar-clock">--:--</span>
+        </div>
+    </div>
+</footer>
+
+{# Menu Iniciar: fica fora do <footer> para não ser cortado pela altura da
+   taskbar. Só aparece ao clicar no botão Start. #}
+<div class="start-menu" id="start-menu" role="menu" aria-label="Menu Iniciar" hidden>
+    <div class="start-menu-banner"><span><b>Windows</b>98</span></div>
+    <ul class="start-menu-items">
+        <li class="start-item"><a href="javascript:void(0)" onclick="startWelcome()"><img src="/img/icons/users-2.png" alt=""><span>Welcome</span></a></li>
+        <li class="start-sep"></li>
+        <li class="start-item has-submenu" data-sub="sm-programs">
+            <img src="/img/icons/directory_closed-4.png" alt="">
+            <span>Programs</span><span class="arrow">&#9654;</span>
+            <ul class="start-submenu" id="sm-programs" hidden>
+                <li class="start-item"><a href="/work"><img src="/img/icons/notepad_file-0.png" alt=""><span>Resume</span></a></li>
+                <li class="start-item"><a href="/projects"><img src="/img/icons/directory_closed-4.png" alt=""><span>Projects</span></a></li>
+                <li class="start-item"><a href="/home"><img src="/img/icons/computer_explorer-5.png" alt=""><span>My Computer</span></a></li>
+                <li class="start-item"><a href="/songs"><img src="/img/icons/cd_audio_cd_a-4.png" alt=""><span>Songs (Lofi Player)</span></a></li>
+                <li class="start-item"><a href="javascript:void(0)" onclick="startRun('iexplore')"><img src="/img/icons/msie2-2.png" alt=""><span>Internet Explorer</span></a></li>
+            </ul>
+        </li>
+        <li class="start-item has-submenu" data-sub="sm-documents">
+            <img src="/img/icons/notepad_file-0.png" alt="">
+            <span>Documents</span><span class="arrow">&#9654;</span>
+            <ul class="start-submenu" id="sm-documents" hidden></ul>
+        </li>
+        <li class="start-item has-submenu" data-sub="sm-settings">
+            <svg class="mi" viewBox="0 0 16 16" aria-hidden="true"><g fill="#3a3a7a"><rect x="7" y="0" width="2" height="16"/><rect x="0" y="7" width="16" height="2"/><rect x="2" y="2" width="2" height="2"/><rect x="12" y="2" width="2" height="2"/><rect x="2" y="12" width="2" height="2"/><rect x="12" y="12" width="2" height="2"/></g><circle cx="8" cy="8" r="4" fill="#1084d0" stroke="#000"/></svg>
+            <span>Settings</span><span class="arrow">&#9654;</span>
+            <ul class="start-submenu" id="sm-settings" hidden>
+                <li class="start-item"><a href="javascript:void(0)" onclick="toggleCRT(this)"><span class="crt-check">&#10003;</span><span>CRT Effect</span></a></li>
+                <li class="start-item"><a href="javascript:void(0)" onclick="startComingSoon('Control Panel')"><svg class="mi" viewBox="0 0 16 16" aria-hidden="true"><g fill="#3a3a7a"><rect x="7" y="0" width="2" height="16"/><rect x="0" y="7" width="16" height="2"/></g><circle cx="8" cy="8" r="4" fill="#1084d0" stroke="#000"/></svg><span>Control Panel</span></a></li>
+            </ul>
+        </li>
+        <li class="start-sep"></li>
+        <li class="start-item"><a href="javascript:void(0)" onclick="openFind()"><svg class="mi" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.5" fill="#cfe8ff" stroke="#000" stroke-width="1.5"/><line x1="9.5" y1="9.5" x2="15" y2="15" stroke="#000" stroke-width="2"/></svg><span>Find&#8230;</span></a></li>
+        <li class="start-item"><a href="javascript:void(0)" onclick="openHelp()"><img src="/img/icons/msg_information-0.png" alt=""><span>Help</span></a></li>
+        <li class="start-item"><a href="javascript:void(0)" onclick="openRun()"><img src="/img/icons/notepad-5.png" alt=""><span>Run&#8230;</span></a></li>
+        <li class="start-sep"></li>
+        <li class="start-item"><a href="javascript:void(0)" onclick="openLogOff()"><img src="/img/icons/users-2.png" alt=""><span>Log Off Camila&#8230;</span></a></li>
+        <li class="start-item"><a href="javascript:void(0)" onclick="openShutDown()"><svg class="mi" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v6" stroke="#d03a00" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M4 4.5a6 6 0 1 0 8 0" stroke="#d03a00" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Shut Down&#8230;</span></a></li>
+    </ul>
+</div>
+
+<script>
+    function adjustTabsDisplay() {
+        const minimizedTabs = document.getElementById('minimized-tabs');
+        const tabs = minimizedTabs.querySelectorAll('.taskbar-item');
+        const availableWidth = minimizedTabs.offsetWidth;
+        const totalTabs = tabs.length;
+
+        if (!totalTabs) return;
+
+        tabs.forEach(tab => {
+            tab.classList.remove('icon-only');
+            const span = tab.querySelector('span');
+            span.style.maxWidth = '';
+        });
+
+        const maxWidths = ['150px', '100px', '80px', '60px', '40px'];
+
+        for (let maxWidth of maxWidths) {
+            tabs.forEach(tab => {
+                const span = tab.querySelector('span');
+                span.style.maxWidth = maxWidth;
+            });
+
+            let totalWidth = Array.from(tabs).reduce((sum, tab) => sum + tab.offsetWidth, 0);
+
+            if (totalWidth <= availableWidth) {
+                return;
+            }
+        }
+
+        tabs.forEach(tab => {
+            tab.classList.add('icon-only');
+        });
+    }
+
+    function checkMinimizedTabs() {
+        const minimizedPosts = JSON.parse(localStorage.getItem('minimizedPosts') || '[]');
+        const minimizedTabsDiv = document.getElementById('minimized-tabs');
+        minimizedTabsDiv.innerHTML = '';
+
+        minimizedPosts.forEach(postData => {
+            // Posts guardam só o path (reabrem em /post/<path>); janelas-página
+            // (Posts, Work) guardam uma url propria (/home, /work).
+            const target = postData.url || `/post/${postData.path}`;
+            const tab = document.createElement('div');
+            tab.className = 'taskbar-item';
+            if (window.location.pathname === target) {
+                tab.className += ' active';
+            }
+            tab.setAttribute('data-post-id', postData.path);
+
+            tab.innerHTML = `
+                <img src="/img/icons/notepad_file-0.png" alt="Post icon" class="taskbar-icon">
+                <span>${postData.title}</span>
+            `;
+
+            tab.addEventListener('click', () => {
+                window.location.href = target;
+            });
+
+            minimizedTabsDiv.appendChild(tab);
+        });
+
+        adjustTabsDisplay();
+    }
+
+    // Relógio do system tray (HH:MM), como no Win98 de verdade
+    function updateClock() {
+        const clock = document.getElementById('taskbar-clock');
+        if (!clock) return;
+        const now = new Date();
+        const h = String(now.getHours()).padStart(2, '0');
+        const m = String(now.getMinutes()).padStart(2, '0');
+        clock.textContent = `${h}:${m}`;
+    }
+
+    window.addEventListener('resize', adjustTabsDisplay);
+    document.addEventListener('DOMContentLoaded', () => { checkMinimizedTabs(); updateClock(); });
+    setInterval(checkMinimizedTabs, 1000);
+    setInterval(updateClock, 10000);
+    window.addEventListener('storage', checkMinimizedTabs);
+</script>
+
+<script>
+// ======================================================================
+//  Menu Iniciar + janelas do sistema (Run, Find, Help, Log Off, Shut Down)
+// ======================================================================
+(function () {
+    const startButton = document.getElementById('start-button');
+    const startMenu = document.getElementById('start-menu');
+    const canHover = window.matchMedia('(hover: hover)').matches;
+
+    // ---- Helpers de janela Win98 (diálogos arrastáveis e centralizados) ----
+    function makeDraggable(win) {
+        const bar = win.querySelector('.title-bar');
+        if (!bar) return;
+        bar.style.cursor = 'move';
+        let sx, sy, ox, oy, dragging = false;
+        bar.addEventListener('mousedown', (e) => {
+            if (e.target.closest('button')) return;
+            const r = win.getBoundingClientRect();
+            win.style.transform = 'none';
+            win.style.left = r.left + 'px';
+            win.style.top = r.top + 'px';
+            ox = r.left; oy = r.top; sx = e.clientX; sy = e.clientY; dragging = true;
+            e.preventDefault();
+        });
+        document.addEventListener('mousemove', (e) => {
+            if (!dragging) return;
+            win.style.left = (ox + e.clientX - sx) + 'px';
+            win.style.top = (oy + e.clientY - sy) + 'px';
+        });
+        document.addEventListener('mouseup', () => { dragging = false; });
+    }
+
+    function win98Dialog(title, innerHTML, opts) {
+        opts = opts || {};
+        const win = document.createElement('div');
+        win.className = 'window win98-dialog';
+        win.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:9999;width:' + (opts.width || '360px') + ';max-width:92vw;';
+        win.innerHTML =
+            '<div class="title-bar"><div class="title-bar-text">' + title + '</div>' +
+            '<div class="title-bar-controls"><button aria-label="Close"></button></div></div>' +
+            '<div class="window-body">' + innerHTML + '</div>';
+        win.querySelector('.title-bar-controls button').onclick = () => win.remove();
+        document.body.appendChild(win);
+        makeDraggable(win);
+        return win;
+    }
+    // Exposto para o Start usar o diálogo "coming soon" com o visual novo.
+    window.startComingSoon = function (nome) {
+        closeStartMenu();
+        win98Dialog(nome,
+            '<div style="display:flex;align-items:center;gap:14px;">' +
+            '<img src="/img/icons/msg_information-0.png" alt="" width="32" height="32">' +
+            '<p style="margin:0;">Esta função ainda não está disponível.</p></div>' +
+            '<div style="margin-top:16px;text-align:right;"><button type="button" class="dlg-ok">OK</button></div>'
+        ).querySelector('.dlg-ok').onclick = function () { this.closest('.window').remove(); };
+    };
+
+    // ---------------------------- Abrir/fechar -----------------------------
+    function closeAllSubmenus() {
+        startMenu.querySelectorAll('.start-submenu').forEach(s => s.hidden = true);
+        startMenu.querySelectorAll('.has-submenu').forEach(li => li.classList.remove('open'));
+    }
+    function openStartMenu() {
+        buildRecentDocs();
+        startMenu.hidden = false;
+        startButton.classList.add('active');
+        startButton.setAttribute('aria-expanded', 'true');
+    }
+    function closeStartMenu() {
+        startMenu.hidden = true;
+        startButton.classList.remove('active');
+        startButton.setAttribute('aria-expanded', 'false');
+        closeAllSubmenus();
+    }
+    window.closeStartMenu = closeStartMenu;
+
+    startButton.addEventListener('click', (e) => {
+        e.stopPropagation();
+        startMenu.hidden ? openStartMenu() : closeStartMenu();
+    });
+    document.addEventListener('click', (e) => {
+        if (startMenu.hidden) return;
+        if (!startMenu.contains(e.target) && !startButton.contains(e.target)) closeStartMenu();
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeStartMenu(); });
+
+    // --------------------------- Submenus ----------------------------------
+    startMenu.querySelectorAll('.has-submenu').forEach(li => {
+        const sub = li.querySelector('.start-submenu');
+        if (canHover) {
+            // Mouse: abre ao passar por cima, fecha ao sair (voa para a direita).
+            li.addEventListener('mouseenter', () => { closeAllSubmenus(); sub.hidden = false; li.classList.add('open'); });
+            li.addEventListener('mouseleave', () => { sub.hidden = true; li.classList.remove('open'); });
+        } else {
+            // Toque: toca no item para abrir/fechar (expande empilhado).
+            li.addEventListener('click', (e) => {
+                if (e.target.closest('.start-submenu')) return;
+                e.stopPropagation();
+                const willOpen = sub.hidden;
+                closeAllSubmenus();
+                if (willOpen) { sub.hidden = false; li.classList.add('open'); }
+            });
+        }
+    });
+    // Fecha o menu quando um link de destino é clicado.
+    startMenu.querySelectorAll('a[href^="/"]').forEach(a => {
+        a.addEventListener('click', () => closeStartMenu());
+    });
+
+    // -------------------- Documents (recentes via localStorage) ------------
+    function getRecentDocs() {
+        try { return JSON.parse(localStorage.getItem('recentDocs') || '[]'); }
+        catch (_) { return []; }
+    }
+    function buildRecentDocs() {
+        const ul = document.getElementById('sm-documents');
+        const docs = getRecentDocs();
+        ul.innerHTML = '';
+        if (!docs.length) {
+            ul.innerHTML = '<li class="start-item disabled"><span style="padding-left:24px;">(Vazio)</span></li>';
+            return;
+        }
+        docs.forEach(d => {
+            const li = document.createElement('li');
+            li.className = 'start-item';
+            li.innerHTML = '<a href="' + d.url + '"><img src="/img/icons/notepad_file-0.png" alt=""><span></span></a>';
+            li.querySelector('span').textContent = d.title;
+            li.querySelector('a').addEventListener('click', () => closeStartMenu());
+            ul.appendChild(li);
+        });
+    }
+    // Registra a página de post atual como "documento recente".
+    if (location.pathname.indexOf('/post/') === 0) {
+        const docs = getRecentDocs().filter(d => d.url !== location.pathname);
+        // O <title> tem o sufixo " — Camila Lobianco"; no menu fica só o nome do post.
+        const docTitle = (document.title || location.pathname).split(' — ')[0];
+        docs.unshift({ title: docTitle, url: location.pathname });
+        try { localStorage.setItem('recentDocs', JSON.stringify(docs.slice(0, 12))); } catch (_) {}
+    }
+
+    // ----------------------------- Settings: CRT --------------------------
+    function applyCRT() {
+        const off = localStorage.getItem('crtOff') === '1';
+        const overlay = document.querySelector('.crt-overlay');
+        if (overlay) overlay.style.display = off ? 'none' : '';
+        const chk = document.querySelector('.crt-check');
+        if (chk) chk.style.visibility = off ? 'hidden' : 'visible';
+    }
+    window.toggleCRT = function () {
+        const off = localStorage.getItem('crtOff') === '1';
+        try { localStorage.setItem('crtOff', off ? '0' : '1'); } catch (_) {}
+        applyCRT();
+    };
+    applyCRT();
+
+    // ----------------------------- Find ------------------------------------
+    const SITE_INDEX = [
+        { title: 'Resume / Currículo', url: '/work', icon: 'notepad_file-0.png' },
+        { title: 'Projects', url: '/projects', icon: 'directory_closed-4.png' },
+        { title: 'My Computer', url: '/home', icon: 'computer_explorer-5.png' },
+        { title: 'Songs (Lofi Player)', url: '/songs', icon: 'cd_audio_cd_a-4.png' },
+        { title: 'About Me', url: '/post/about_me', icon: 'users-2.png' },
+        { title: 'Contact', url: '/post/contact', icon: 'msn_cool-4.png' }
+    ];
+    window.openFind = function () {
+        closeStartMenu();
+        const win = win98Dialog('Find: All Files',
+            '<div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;">' +
+            '<label for="find-input">Named:</label>' +
+            '<input type="text" id="find-input" style="flex:1;" autocomplete="off">' +
+            '<button type="button" class="find-go">Find Now</button></div>' +
+            '<div class="sunken-panel" style="height:150px;overflow:auto;background:#fff;">' +
+            '<ul class="find-results" style="list-style:none;margin:0;padding:2px;"></ul></div>',
+            { width: '420px' });
+        const input = win.querySelector('#find-input');
+        const results = win.querySelector('.find-results');
+        function render() {
+            const q = input.value.trim().toLowerCase();
+            const docs = getRecentDocs().map(d => ({ title: d.title, url: d.url, icon: 'notepad_file-0.png' }));
+            const all = SITE_INDEX.concat(docs);
+            const seen = {};
+            results.innerHTML = '';
+            all.filter(it => !q || it.title.toLowerCase().indexOf(q) !== -1).forEach(it => {
+                if (seen[it.url]) return; seen[it.url] = 1;
+                const li = document.createElement('li');
+                li.className = 'find-row';
+                li.innerHTML = '<img src="/img/icons/' + it.icon + '" alt="" width="16" height="16"><span></span>';
+                li.querySelector('span').textContent = it.title;
+                li.addEventListener('click', () => { window.location.href = it.url; });
+                results.appendChild(li);
+            });
+            if (!results.children.length) {
+                results.innerHTML = '<li style="padding:6px;color:#404040;">Nenhum item encontrado.</li>';
+            }
+        }
+        win.querySelector('.find-go').onclick = render;
+        input.addEventListener('keydown', (e) => { if (e.key === 'Enter') render(); });
+        render();
+        input.focus();
+    };
+
+    // ----------------------------- Help ------------------------------------
+    // Help e Welcome abrem a janela de boas-vindas. Ela só existe no desktop;
+    // de outras páginas, vai para "/?welcome=1", que força a abertura.
+    window.startWelcome = function () {
+        closeStartMenu();
+        if (window.openWelcome) window.openWelcome();
+        else window.location.href = '/?welcome=1';
+    };
+    window.openHelp = window.startWelcome;
+
+    // ----------------------------- Run -------------------------------------
+    function runCommand(raw) {
+        const cmd = (raw || '').trim();
+        const low = cmd.toLowerCase();
+        if (!cmd) return true;
+        if (low === 'iexplore' || low === 'iexplore.exe' || low === 'internet' || low === 'internet explorer') {
+            if (window.launchIE) window.launchIE(); return true;
+        }
+        if (low === 'notepad' || low === 'notepad.exe') {
+            win98Dialog('Untitled - Notepad',
+                '<textarea style="width:100%;height:180px;resize:vertical;" placeholder=""></textarea>', { width: '420px' });
+            return true;
+        }
+        if (/^(https?:\/\/|www\.)/i.test(cmd)) {
+            window.open(cmd.indexOf('http') === 0 ? cmd : 'https://' + cmd, '_blank', 'noopener'); return true;
+        }
+        const nav = { 'home': '/home', '/home': '/home', 'my computer': '/home', 'work': '/work', '/work': '/work',
+            'resume': '/work', 'cv': '/work', 'curriculo': '/work', 'currículo': '/work',
+            'projects': '/projects', '/projects': '/projects', 'projetos': '/projects',
+            'songs': '/songs', '/songs': '/songs', 'desktop': '/desktop', '/desktop': '/desktop',
+            'about': '/post/about_me', 'about me': '/post/about_me', 'camila': '/post/about_me',
+            'contact': '/post/contact' };
+        if (nav[low]) { window.location.href = nav[low]; return true; }
+        if (low === 'win' || low === 'welcome') {
+            window.startWelcome();
+            return true;
+        }
+        if (low === 'format c:' || low === 'format c:\\') {
+            win98Error('You cannot format the current drive.');
+            return true;
+        }
+        win98Error("Cannot find the file '" + cmd + "'. Make sure the path and file name are correct.");
+        return true;
+    }
+    function win98Error(msg) {
+        const win = win98Dialog('Error',
+            '<div style="display:flex;gap:14px;align-items:center;"><img src="/img/icons/msg_error-0.png" width="32" height="32" alt="">' +
+            '<p style="margin:0;"></p></div>' +
+            '<div style="margin-top:16px;text-align:right;"><button type="button" class="dlg-ok">OK</button></div>');
+        win.querySelector('p').textContent = msg;
+        win.querySelector('.dlg-ok').onclick = function () { win.remove(); };
+    }
+    window.openRun = function () {
+        closeStartMenu();
+        const win = win98Dialog('Run',
+            '<div style="display:flex;gap:12px;align-items:flex-start;">' +
+            '<img src="/img/icons/notepad-5.png" alt="" width="32" height="32">' +
+            '<div style="flex:1;"><p style="margin:0 0 10px;">Type the name of a program, folder, document, or Internet resource, and Windows will open it for you.</p>' +
+            '<div style="display:flex;align-items:center;gap:6px;"><label for="run-input">Open:</label>' +
+            '<input type="text" id="run-input" style="flex:1;" autocomplete="off"></div></div></div>' +
+            '<div style="margin-top:16px;display:flex;justify-content:flex-end;gap:6px;">' +
+            '<button type="button" class="run-ok">OK</button>' +
+            '<button type="button" class="run-cancel">Cancel</button></div>',
+            { width: '380px' });
+        const input = win.querySelector('#run-input');
+        function go() { if (runCommand(input.value)) win.remove(); }
+        win.querySelector('.run-ok').onclick = go;
+        win.querySelector('.run-cancel').onclick = () => win.remove();
+        input.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
+        input.focus();
+    };
+    // Atalho usado pelo item "Internet Explorer" do submenu Programs.
+    window.startRun = function (cmd) { closeStartMenu(); runCommand(cmd); };
+
+    // ----------------------------- Log Off ---------------------------------
+    window.openLogOff = function () {
+        closeStartMenu();
+        const win = win98Dialog('Log Off Windows',
+            '<div style="display:flex;gap:14px;align-items:center;"><img src="/img/icons/users-2.png" width="32" height="32" alt="">' +
+            '<p style="margin:0;">Are you sure you want to log off?</p></div>' +
+            '<div style="margin-top:16px;display:flex;justify-content:flex-end;gap:6px;">' +
+            '<button type="button" class="yes">Yes</button><button type="button" class="no">No</button></div>');
+        win.querySelector('.yes').onclick = () => { window.location.href = '/desktop'; };
+        win.querySelector('.no').onclick = () => win.remove();
+    };
+
+    // ----------------------------- Shut Down -------------------------------
+    function showShutdownScreen() {
+        const o = document.createElement('div');
+        o.className = 'shutdown-screen';
+        o.innerHTML = '<div class="shutdown-text">It&rsquo;s now safe to turn off<br>your computer.</div>' +
+            '<div class="shutdown-hint">(clique para voltar)</div>';
+        o.addEventListener('click', () => { window.location.href = '/desktop'; });
+        document.body.appendChild(o);
+    }
+    window.openShutDown = function () {
+        closeStartMenu();
+        const win = win98Dialog('Shut Down Windows',
+            '<div style="display:flex;gap:14px;align-items:flex-start;"><img src="/img/icons/msg_information-0.png" width="32" height="32" alt="">' +
+            '<div><p style="margin:0 0 10px;">What do you want the computer to do?</p>' +
+            '<label style="display:block;margin:4px 0;"><input type="radio" name="sd" value="shutdown" checked> Shut down</label>' +
+            '<label style="display:block;margin:4px 0;"><input type="radio" name="sd" value="restart"> Restart</label>' +
+            '<label style="display:block;margin:4px 0;"><input type="radio" name="sd" value="logoff"> Log off Camila</label></div></div>' +
+            '<div style="margin-top:16px;display:flex;justify-content:flex-end;gap:6px;">' +
+            '<button type="button" class="sd-ok">OK</button><button type="button" class="sd-cancel">Cancel</button></div>',
+            { width: '380px' });
+        win.querySelector('.sd-cancel').onclick = () => win.remove();
+        win.querySelector('.sd-ok').onclick = () => {
+            const choice = win.querySelector('input[name="sd"]:checked').value;
+            win.remove();
+            if (choice === 'shutdown') showShutdownScreen();
+            else if (choice === 'restart') { showShutdownScreen(); setTimeout(() => { window.location.href = '/'; }, 1200); }
+            else window.location.href = '/desktop';
+        };
+    };
+})();
+</script>

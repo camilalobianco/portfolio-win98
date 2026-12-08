@@ -1,0 +1,150 @@
+{% extends 'base.html' %}
+
+{% block title %}Camila Lobianco — Cientista de Dados{% endblock %}
+
+{% block head %}
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style/desktop.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style/footer.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style/intro.css') }}">
+{% endblock %}
+
+{% block body %}
+    {# Os ícones da área de trabalho vêm do base.html (desktop_icons.html),
+       presentes em todas as páginas e sempre atrás das janelas. #}
+    <main class="desktop">
+
+        {# Janela de boas-vindas, no espírito do "Welcome to Windows 98": diz em
+           poucos segundos quem é a Camila e leva direto ao que importa.
+           Os números vêm do currículo público (content/work_cv.yaml) — não
+           colocar aqui nada que não esteja lá. #}
+        <div class="window intro-window" id="intro" role="dialog" aria-labelledby="intro-title">
+            <div class="title-bar">
+                <div class="title-bar-text" id="intro-title">Welcome</div>
+                <div class="title-bar-controls">
+                    <button aria-label="Close" onclick="closeWelcome()"></button>
+                </div>
+            </div>
+
+            {% for lang in ['pt', 'en'] %}
+            <div class="intro-lang intro-{{ lang }}"{% if lang == 'en' %} hidden{% endif %} lang="{{ 'pt-br' if lang == 'pt' else 'en' }}">
+                <div class="intro-banner">
+                    <p class="intro-hello">{{ 'Olá! Eu sou a' if lang == 'pt' else "Hi! I'm" }}</p>
+                    <h1 class="intro-name">Camila Lobianco</h1>
+                    <p class="intro-role">
+                        {{ 'Cientista de Dados' if lang == 'pt' else 'Data Scientist' }}
+                        <span>·</span>
+                        {{ 'risco de crédito, ML em produção e LLMs aplicados' if lang == 'pt'
+                           else 'credit risk, ML in production and applied LLMs' }}
+                    </p>
+                </div>
+
+                <div class="window-body intro-body">
+                    <p class="intro-text">
+                        {% if lang == 'pt' %}
+                        Construo machine learning de ponta a ponta, do dado à produção. Hoje faço
+                        modelos de risco de crédito e inadimplência na <b>Stone</b>, com MLOps no
+                        Databricks. Antes, automatizei cadastros jurídicos com LLMs e construí um
+                        sistema de Open Finance no <b>BTG Pactual</b>.
+                        {% else %}
+                        I build machine learning end to end, from raw data to production. Today I
+                        work on credit-risk and default models at <b>Stone</b>, with MLOps on
+                        Databricks. Before that, I automated legal registrations with LLMs and built
+                        an Open Finance system at <b>BTG Pactual</b>.
+                        {% endif %}
+                    </p>
+
+                    <ul class="intro-menu">
+                        <li><a href="/work{{ '?lang=en' if lang == 'en' else '' }}"><img src="/img/icons/notepad_file-0.png" alt="" width="32" height="32"><span>{{ 'Currículo' if lang == 'pt' else 'Resume' }}</span></a></li>
+                        <li><a href="/projects"><img src="/img/icons/directory_closed-4.png" alt="" width="32" height="32"><span>{{ 'Projetos' if lang == 'pt' else 'Projects' }}</span></a></li>
+                        <li><a href="/post/about_me"><img src="/img/icons/users-2.png" alt="" width="32" height="32"><span>{{ 'Sobre mim' if lang == 'pt' else 'About me' }}</span></a></li>
+                        <li><a href="/post/contact"><img src="/img/icons/msn_cool-4.png" alt="" width="32" height="32"><span>{{ 'Contato' if lang == 'pt' else 'Contact' }}</span></a></li>
+                    </ul>
+
+                    <div class="intro-stats">
+                        <div class="intro-stat sunken-panel">
+                            <strong>{{ "~18 mi" if lang == "pt" else "~18M" }}</strong>
+                            <span>{{ 'pessoas pontuadas por mês por um modelo de renda presumida' if lang == 'pt'
+                                     else 'people scored every month by a presumed-income model' }}</span>
+                        </div>
+                        <div class="intro-stat sunken-panel">
+                            <strong>−80%</strong>
+                            <span>{{ 'no tempo de cadastro jurídico com uma automação com LLM' if lang == 'pt'
+                                     else 'in legal registration time with an LLM automation' }}</span>
+                        </div>
+                        <div class="intro-stat sunken-panel">
+                            <strong>30 → 2 min</strong>
+                            <span>{{ 'numa etapa manual de cadastro de carteiras, automatizada' if lang == 'pt'
+                                     else 'on a manual portfolio-registration step, automated' }}</span>
+                        </div>
+                        <div class="intro-stat sunken-panel">
+                            <strong>KS {{ 'até' if lang == 'pt' else 'up to' }} 28%</strong>
+                            <span>{{ 'em modelos de risco de crédito para PJ e PF' if lang == 'pt'
+                                     else 'on credit-risk models for business and retail' }}</span>
+                        </div>
+                    </div>
+
+                    <p class="intro-stack">Python · SQL · Spark · Databricks · MLflow · CatBoost / LightGBM · Amazon Bedrock</p>
+                </div>
+            </div>
+            {% endfor %}
+
+            <div class="intro-footer">
+                <div class="intro-actions">
+                    <button type="button" class="intro-lang-btn active" data-lang="pt" onclick="setWelcomeLang('pt')">PT</button>
+                    <button type="button" class="intro-lang-btn" data-lang="en" onclick="setWelcomeLang('en')">EN</button>
+                    <a class="intro-pdf" href="/work?print=1"><span class="intro-l-pt">Baixar CV (PDF)</span><span class="intro-l-en" hidden>Download CV (PDF)</span></a>
+                    <button type="button" onclick="closeWelcome()"><span class="intro-l-pt">Fechar</span><span class="intro-l-en" hidden>Close</span></button>
+                </div>
+            </div>
+        </div>
+    </main>
+{% endblock %}
+
+{% block scripts %}
+    <script>
+        (function () {
+            var intro = document.getElementById('intro');
+            var store = {
+                get: function (s, k) { try { return window[s].getItem(k); } catch (_) { return null; } },
+                set: function (s, k, v) { try { window[s].setItem(k, v); } catch (_) {} }
+            };
+
+            // A janela abre sempre que o site carrega: visita nova, link
+            // compartilhado, reload. A única exceção é voltar ao /desktop
+            // fechando outra janela do site (navegação interna, sem reload),
+            // pra Welcome não reaparecer a cada post fechado. "/" sempre abre.
+            var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
+            var isReload = nav.type === 'reload';
+            var fromSite = document.referrer.indexOf(location.origin + '/') === 0;
+            var isRoot = location.pathname === '/';
+            intro.hidden = !(isRoot || isReload || !fromSite);
+
+            window.openWelcome = function () {
+                intro.hidden = false;
+                if (window.closeStartMenu) window.closeStartMenu();
+            };
+            window.closeWelcome = function () { intro.hidden = true; };
+            window.setWelcomeLang = function (lang) {
+                intro.querySelectorAll('.intro-lang').forEach(function (el) {
+                    el.hidden = !el.classList.contains('intro-' + lang);
+                });
+                intro.querySelectorAll('.intro-l-pt').forEach(function (el) { el.hidden = lang !== 'pt'; });
+                intro.querySelectorAll('.intro-l-en').forEach(function (el) { el.hidden = lang !== 'en'; });
+                intro.querySelectorAll('.intro-lang-btn').forEach(function (b) {
+                    b.classList.toggle('active', b.dataset.lang === lang);
+                });
+                document.querySelector('.intro-pdf').href = '/work?print=1' + (lang === 'en' ? '&lang=en' : '');
+                store.set('localStorage', 'welcomeLang', lang);
+            };
+            // Visitante de fora do Brasil: navegador em outro idioma abre em inglês.
+            var saved = store.get('localStorage', 'welcomeLang');
+            var lang = saved || ((navigator.language || 'pt').toLowerCase().indexOf('pt') === 0 ? 'pt' : 'en');
+            if (lang === 'en') window.setWelcomeLang('en');
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && !intro.hidden) window.closeWelcome();
+            });
+        })();
+    </script>
+{% endblock %}

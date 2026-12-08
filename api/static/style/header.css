@@ -1,0 +1,44 @@
+/* .title-header {
+    font-size: 30px;
+    font-family: "Windows", "VT323", sans-serif;
+}
+
+.header-nav-list {
+    font-family: "Windows", "VT323", sans-serif;
+    display: flex;
+    font-size: 1.7em;
+    gap: 20px;
+}
+
+.title-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 100;
+}
+
+.title-bar-text {
+    /* font-family: "Windows", "VT323", sans-serif; */
+    font-size: 1.2em;
+    /* color: white; */
+}
+
+.title-bar-controls {
+    display: flex;
+    gap: 2px;
+}
+
+.window-body {
+    margin-top: 30px; /* Espaço para a title bar fixa */
+} */
+
+menu[role="tablist"] {
+    margin-bottom: 0;
+}
+
+menu[role="tablist"] li[role="tab"] a {
+    text-decoration: none;
+    color: inherit;
+}

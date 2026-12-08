@@ -1,0 +1,411 @@
+footer {
+    font-family: "Pixelated MS Sans Serif", Arial, sans-serif;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 28px;
+    /* Taskbar sempre acima dos ícones do desktop e das janelas comuns */
+    z-index: 100;
+    background: #c0c0c0;
+    border-top: 2px solid #ffffff;
+    box-shadow: inset 0 -2px #404040;
+}
+
+.footer-bar {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    padding: 0 2px;
+    width: 100%;
+}
+
+.start-button {
+    text-decoration: none;
+    color: inherit;
+    margin-top: -2px;
+    margin-left: 3px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    height: 28px;
+    background: #c0c0c0;
+    border-top: 2px solid #ffffff;
+    border-left: 2px solid #ffffff;
+    border-right: 2px solid #404040;
+    border-bottom: 2px solid #404040;
+    cursor: var(--cursor-hand);
+}
+
+.start-button:active,
+.start-button.active {
+    border-top: 2px solid #404040;
+    border-left: 2px solid #404040;
+    border-right: 2px solid #ffffff;
+    border-bottom: 2px solid #ffffff;
+    padding-top: 7px;
+    padding-left: 15px;
+}
+
+/* ====================== Menu Iniciar ====================== */
+.start-menu {
+    position: fixed;
+    bottom: 28px;          /* logo acima da taskbar */
+    left: 2px;
+    z-index: 300;
+    display: flex;
+    min-width: 200px;
+    background: #c0c0c0;
+    border-top: 2px solid #dfdfdf;
+    border-left: 2px solid #dfdfdf;
+    border-right: 2px solid #000;
+    border-bottom: 2px solid #000;
+    box-shadow: 1px 1px 0 #000;
+    font-family: "Pixelated MS Sans Serif", Arial, sans-serif;
+    font-size: 11px;
+}
+
+.start-menu[hidden] { display: none; }
+
+/* Faixa azul vertical com a marca "Windows98" */
+.start-menu-banner {
+    width: 28px;
+    flex-shrink: 0;
+    background: linear-gradient(0deg, #08007d 0%, #1084d0 100%);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 6px;
+}
+
+.start-menu-banner span {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    white-space: nowrap;
+    color: #ffffff;
+    font-family: "Windows", "Pixelated MS Sans Serif", sans-serif;
+    font-size: 18px;
+    letter-spacing: 1px;
+}
+
+.start-menu-banner span b {
+    color: #c0c0c0;
+    font-weight: normal;
+}
+
+.start-menu-items {
+    display: block;
+    list-style: none;
+    margin: 0;
+    padding: 2px;
+    flex: 1;
+}
+
+/* Cada item é um <li>; o conteúdo clicável pode ser <a> ou o próprio li */
+.start-item {
+    position: relative;
+    color: #000;
+}
+
+.start-item > a,
+.start-item > span:first-child,
+.start-item > img:first-child,
+.start-item > svg:first-child {
+    /* alinhamento tratado abaixo no layout flex */
+}
+
+.start-item > a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 24px 5px 6px;
+    text-decoration: none;
+    color: inherit;
+    cursor: var(--cursor-hand);
+    white-space: nowrap;
+}
+
+/* Itens com submenu usam o próprio li como linha clicável */
+.start-item.has-submenu {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 24px 5px 6px;
+    cursor: var(--cursor-hand);
+    white-space: nowrap;
+}
+
+.start-item img,
+.start-item svg.mi {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+.start-submenu .start-item > a img,
+.start-submenu .start-item > a svg.mi {
+    width: 16px;
+    height: 16px;
+}
+
+.start-item .arrow {
+    position: absolute;
+    right: 5px;
+    font-size: 8px;
+}
+
+.start-item:hover > a,
+.start-item.has-submenu:hover,
+.start-item.open {
+    background: #000080;
+    color: #ffffff;
+}
+
+.start-item.disabled,
+.start-item.disabled:hover {
+    color: #808080;
+    background: transparent;
+    cursor: default;
+}
+
+.start-sep {
+    height: 0;
+    margin: 3px 2px;
+    border-top: 1px solid #808080;
+    border-bottom: 1px solid #ffffff;
+}
+
+.crt-check {
+    width: 24px;
+    text-align: center;
+    color: #000080;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.start-item:hover > a .crt-check { color: #ffffff; }
+
+/* Submenu: voa para a direita, encostado no rodapé do item pai */
+.start-submenu {
+    display: block;
+    list-style: none;
+    margin: 0;
+    padding: 2px;
+    position: absolute;
+    left: 100%;
+    top: -2px;
+    min-width: 170px;
+    background: #c0c0c0;
+    border-top: 2px solid #dfdfdf;
+    border-left: 2px solid #dfdfdf;
+    border-right: 2px solid #000;
+    border-bottom: 2px solid #000;
+    box-shadow: 1px 1px 0 #000;
+    z-index: 310;
+}
+
+.start-submenu[hidden] { display: none; }
+
+/* Em telas estreitas (toque), submenus abrem empilhados dentro do menu */
+@media (max-width: 480px) {
+    .start-submenu {
+        position: static;
+        min-width: 0;
+        border: none;
+        box-shadow: none;
+        padding: 0 0 0 14px;
+    }
+}
+
+/* ============ Diálogos do sistema (Run, Find, etc.) ============ */
+.win98-dialog p { font-size: 11px; }
+.win98-dialog code {
+    background: #c0c0c0;
+    padding: 0 3px;
+    box-shadow: inset -1px -1px #fff, inset 1px 1px #808080;
+}
+
+.find-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 4px;
+    cursor: var(--cursor-hand);
+    white-space: nowrap;
+}
+
+.find-row:hover { background: #000080; color: #fff; }
+
+/* ============ Tela "safe to turn off" (Shut Down) ============ */
+.shutdown-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: #000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    cursor: var(--cursor-arrow);
+}
+
+.shutdown-text {
+    color: #e8a800;
+    font-family: "Windows", "Pixelated MS Sans Serif", sans-serif;
+    font-size: 30px;
+    line-height: 1.5;
+    text-align: center;
+    text-shadow: 0 0 10px rgba(232, 168, 0, 0.45);
+}
+
+.shutdown-hint {
+    color: #808000;
+    font-family: "Pixelated MS Sans Serif", Arial, sans-serif;
+    font-size: 12px;
+}
+
+.win-logo {
+    height: 20px;
+    width: 20px;
+}
+
+.taskbar-divider {
+    width: 2px;
+    height: 100%;
+    background: #808080;
+    border-right: 1px solid #ffffff;
+    margin: 0 4px;
+}
+
+.taskbar-items {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    min-width: 0;
+    flex: 1;
+}
+
+.taskbar-item {
+    display: flex;
+    align-items: center;
+    background: #c3c3c3;
+    border: 1px solid;
+    border-top-color: #dfdfdf;
+    border-left-color: #dfdfdf;
+    border-right-color: #000;
+    border-bottom-color: #000;
+    padding: 2px 8px;
+    margin: 2px;
+    height: 22px;
+    font-size: 11px;
+    cursor: var(--cursor-hand);
+    user-select: none;
+    flex: 0 1 auto;
+    min-width: 50px;
+}
+
+.taskbar-item.icon-only {
+    min-width: 28px;
+    padding: 2px 4px;
+}
+
+.taskbar-item.icon-only span {
+    display: none;
+}
+
+.taskbar-item span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+    display: block;
+    transition: max-width 0.2s;
+}
+
+.taskbar-icon {
+    width: 16px;
+    height: 16px;
+    margin-right: 4px;
+    flex-shrink: 0;
+}
+
+.taskbar-item.icon-only .taskbar-icon {
+    margin-right: 0;
+}
+
+p {
+    margin: 0;
+    font-size: 11px;
+    color: #000000;
+}
+
+/* Créditos: texto plano discreto antes do tray */
+.tray-credit {
+    color: #404040;
+    font-size: 11px;
+    margin-right: 4px;
+    flex-shrink: 0;
+}
+
+/* System tray afundado com o relógio, como no Win98 */
+.system-tray {
+    display: flex;
+    align-items: center;
+    height: 22px;
+    margin-right: 3px;
+    padding: 0 8px;
+    background: #c0c0c0;
+    box-shadow: inset -1px -1px #ffffff, inset 1px 1px #808080;
+    flex-shrink: 0;
+}
+
+.tray-clock {
+    font-size: 11px;
+    color: #000000;
+    min-width: 34px;
+    text-align: center;
+}
+
+.window-content strong {
+    font-size: 18px;
+}
+
+.window-content p {
+    font-size: 16px;
+    line-height: 1.5;
+    margin: 10px 0;
+}
+
+.window-content .price {
+    color: #008000;
+    font-weight: bold;
+}
+
+.window-content img:not(.post-cover) {
+    max-width: 400px;
+    height: auto;
+    display: block;
+    margin: 15px 0;
+}
+
+#minimized-tabs {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    overflow-x: hidden;
+    width: 100%;
+}
+
+.taskbar-item:hover {
+    background: #dfdfdf;
+}
+
+.taskbar-item.active {
+    background: #c3c3c3;
+    border-top-color: #000;
+    border-left-color: #000;
+    border-right-color: #dfdfdf;
+    border-bottom-color: #dfdfdf;
+}

@@ -1,0 +1,102 @@
+main {
+    padding: 20px 0;
+    display: flex;
+    justify-content: center;
+}
+
+/* Conteúdo do post: documento branco, denso e alinhado à esquerda (cara de Win98) */
+.blog-post {
+    background: #fff;
+    padding: 16px 20px;
+    text-align: left;
+    color: #222;
+    width: 100%;
+}
+
+.post-cover {
+    display: block;
+    max-width: 100%;
+    max-height: 32vh;
+    width: auto;
+    margin: 0 auto 16px;
+    object-fit: contain;
+}
+
+/* Título grande: aqui mora a fonte custom "Windows" como acento */
+.blog-post h1 {
+    font-family: "Windows", "Pixelated MS Sans Serif", sans-serif;
+    font-size: clamp(22px, 4vw, 32px);
+    font-weight: normal;
+    text-align: left;
+    margin: 0 0 12px;
+    padding: 0 0 8px;
+    border-bottom: 1px solid #808080;
+}
+
+.blog-post h2 { font-size: 18px; margin: 20px 0 8px; }
+.blog-post h3 { font-size: 15px; margin: 16px 0 6px; }
+.blog-post h4 { font-size: 13px; margin: 14px 0 6px; }
+
+.blog-post p {
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0 0 12px;
+}
+
+.blog-post ul,
+.blog-post ol {
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0 0 12px;
+    padding-left: 28px;
+}
+
+.blog-post img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 16px auto;
+}
+
+.blog-post a {
+    color: #0000ff;
+}
+
+.blog-post hr {
+    border: none;
+    border-top: 1px solid #808080;
+    margin: 16px 0;
+}
+
+.blog-post table {
+    margin: 16px 0;
+    font-size: 13px;
+}
+
+@media (max-width: 768px) {
+    .blog-post {
+        padding: 12px 14px;
+    }
+
+    .post-cover {
+        max-height: 28vh;
+    }
+}
+
+/* Links e nomes de arquivo longos (ex.: URL do GitHub no post de projeto)
+   quebram a linha em vez de alargar a janela no celular. */
+.blog-post {
+    overflow-wrap: anywhere;
+}
+
+.blog-post pre {
+    overflow-x: auto;
+    max-width: 100%;
+}
+
+/* main é flex: sem min-width:0 a janela cresce até a largura do bloco de
+   código mais longo (os do post de filmes estouravam 78px a 375px). */
+main > .window {
+    min-width: 0;
+    max-width: 100%;
+}

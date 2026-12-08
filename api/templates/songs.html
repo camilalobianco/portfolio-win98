@@ -1,0 +1,163 @@
+{% extends 'base.html' %}
+
+{% block title %}Lofi Player{% endblock %}
+
+{% block head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='style/footer.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style/songs.css') }}">
+{% endblock %}
+
+{% block body %}
+    <main>
+        <div class="window player-window">
+            <div class="title-bar">
+                <div class="title-bar-text">Lofi Player</div>
+                <div class="title-bar-controls">
+                    <button aria-label="Minimize" onclick="minimizePlayer()"></button>
+                    <button aria-label="Maximize"></button>
+                    <button aria-label="Close" onclick="closePlayer()"></button>
+                </div>
+            </div>
+            <div class="window-body">
+                <!-- Visor LCD -->
+                <div class="lcd">
+                    <div class="lcd-row">
+                        <span class="lcd-track" id="lcdTrackNo">01</span>
+                        <div class="lcd-marquee"><span id="lcdTitle">—</span></div>
+                    </div>
+                    <div class="lcd-row lcd-bottom">
+                        <span class="lcd-time" id="lcdTime">00:00</span>
+                        <div class="viz paused" id="viz"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                        <span class="lcd-dur" id="lcdDur">00:00</span>
+                    </div>
+                </div>
+
+                <!-- Barra de progresso -->
+                <input type="range" id="seek" class="seek" min="0" max="100" value="0" step="0.1" aria-label="Progresso">
+
+                <!-- Controles -->
+                <div class="transport">
+                    <button id="btnPrev" title="Anterior">|&#9664;&#9664;</button>
+                    <button id="btnPlay" title="Play/Pause">&#9654;</button>
+                    <button id="btnStop" title="Parar">&#9632;</button>
+                    <button id="btnNext" title="Pr&oacute;xima">&#9654;&#9654;|</button>
+                    <span class="vol-wrap">
+                        &#128266;
+                        <input type="range" id="vol" class="vol" min="0" max="100" value="80" aria-label="Volume">
+                    </span>
+                </div>
+
+                <!-- Playlist -->
+                <div class="sunken-panel playlist-panel">
+                    <ul class="playlist" id="playlist"></ul>
+                </div>
+
+                <p class="player-credit">Tracks: lofi Compilation (TAD) / Chill Lofi &mdash; CC0 (OpenGameArt)</p>
+            </div>
+        </div>
+    </main>
+
+    <audio id="audio" preload="metadata"></audio>
+{% endblock %}
+
+{% block scripts %}
+    <script>
+        const TRACKS = [
+            { title: "Chill Lofi",   src: "/audio/lofi/chill_lofi.mp3" },
+            { title: "A Cup of Tea", src: "/audio/lofi/a_cup_of_tea.mp3" },
+            { title: "Cat Caffe",    src: "/audio/lofi/cat_caffe.mp3" },
+            { title: "Countryside",  src: "/audio/lofi/countryside.mp3" },
+            { title: "Oceanside",    src: "/audio/lofi/oceanside.mp3" },
+            { title: "Florist",      src: "/audio/lofi/florist.mp3" },
+            { title: "Cue",          src: "/audio/lofi/cue.mp3" },
+            { title: "Bartender",    src: "/audio/lofi/bartender.mp3" },
+            { title: "Rainy Forest", src: "/audio/lofi/rainy_forest.mp3" },
+            { title: "Morning Rain", src: "/audio/lofi/morning_rain.mp3" }
+        ];
+
+        const audio = document.getElementById('audio');
+        const $ = function (id) { return document.getElementById(id); };
+        let current = 0;
+
+        function fmt(s) {
+            if (!s || isNaN(s)) return "00:00";
+            s = Math.floor(s);
+            const m = Math.floor(s / 60), r = s % 60;
+            return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+        }
+
+        function buildPlaylist() {
+            const ul = $('playlist');
+            ul.innerHTML = '';
+            TRACKS.forEach(function (t, i) {
+                const li = document.createElement('li');
+                li.innerHTML = '<span>' + String(i + 1).padStart(2, '0') + '. ' + t.title + '</span>';
+                li.addEventListener('click', function () { load(i); audio.play(); });
+                ul.appendChild(li);
+            });
+        }
+
+        function highlight() {
+            const items = $('playlist').querySelectorAll('li');
+            items.forEach(function (li, i) { li.classList.toggle('active', i === current); });
+        }
+
+        function load(i) {
+            current = (i + TRACKS.length) % TRACKS.length;
+            audio.src = TRACKS[current].src;
+            $('lcdTrackNo').textContent = String(current + 1).padStart(2, '0');
+            $('lcdTitle').textContent = TRACKS[current].title;
+            $('lcdTime').textContent = "00:00";
+            $('lcdDur').textContent = "00:00";
+            $('seek').value = 0;
+            highlight();
+        }
+
+        function setPlaying(on) {
+            $('btnPlay').innerHTML = on ? "&#10074;&#10074;" : "&#9654;";
+            $('viz').classList.toggle('paused', !on);
+        }
+
+        $('btnPlay').addEventListener('click', function () {
+            if (audio.paused) { audio.play(); } else { audio.pause(); }
+        });
+        $('btnStop').addEventListener('click', function () {
+            audio.pause(); audio.currentTime = 0;
+        });
+        $('btnNext').addEventListener('click', function () { load(current + 1); audio.play(); });
+        $('btnPrev').addEventListener('click', function () { load(current - 1); audio.play(); });
+
+        audio.addEventListener('play', function () { setPlaying(true); });
+        audio.addEventListener('pause', function () { setPlaying(false); });
+        audio.addEventListener('ended', function () { load(current + 1); audio.play(); });
+        audio.addEventListener('loadedmetadata', function () { $('lcdDur').textContent = fmt(audio.duration); });
+        audio.addEventListener('timeupdate', function () {
+            $('lcdTime').textContent = fmt(audio.currentTime);
+            if (audio.duration) { $('seek').value = (audio.currentTime / audio.duration) * 100; }
+        });
+
+        $('seek').addEventListener('input', function () {
+            if (audio.duration) { audio.currentTime = ($('seek').value / 100) * audio.duration; }
+        });
+        $('vol').addEventListener('input', function () { audio.volume = $('vol').value / 100; });
+
+        // Janela: minimizar/fechar iguais às outras
+        function minimizePlayer() {
+            const mp = JSON.parse(localStorage.getItem('minimizedPosts') || '[]');
+            if (!mp.some(function (p) { return p.url === '/songs'; })) {
+                mp.push({ title: 'Lofi Player', path: 'songs', url: '/songs', cover: '' });
+                localStorage.setItem('minimizedPosts', JSON.stringify(mp));
+            }
+            window.location.href = '/desktop';
+        }
+        function closePlayer() {
+            const mp = JSON.parse(localStorage.getItem('minimizedPosts') || '[]');
+            localStorage.setItem('minimizedPosts', JSON.stringify(mp.filter(function (p) { return p.url !== '/songs'; })));
+            window.location.href = '/desktop';
+        }
+
+        audio.volume = 0.8;
+        buildPlaylist();
+        load(0);
+    </script>
+{% endblock %}

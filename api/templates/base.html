@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="{% block lang %}pt-br{% endblock %}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Camila Lobianco — Cientista de Dados{% endblock %}</title>
+
+    {# Prévia de link (LinkedIn, WhatsApp, Slack...) e busca. Sem isso o link
+       compartilhado aparecia só como "Windows 98", sem nome nem imagem. #}
+    {% set meta_description = 'Camila Lobianco, Cientista de Dados: risco de crédito, ML de ponta a ponta em produção (Databricks, MLflow) e LLMs aplicados. Currículo em português e inglês.' %}
+    <meta name="description" content="{% block description %}{{ meta_description }}{% endblock %}">
+    <meta name="author" content="Camila Lobianco">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Camila Lobianco">
+    <meta property="og:title" content="Camila Lobianco — Cientista de Dados">
+    <meta property="og:description" content="{{ meta_description }}">
+    <meta property="og:url" content="{{ request.base_url }}">
+    <meta property="og:image" content="{{ url_for('static', filename='img/og-image.png', _external=True) }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="pt_BR">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/icons/computer_explorer-5.png') }}">
+
+    <!-- 98.css 0.1.20 servido localmente (antes vinha do unpkg, que bloqueava o
+         render com DNS+TLS de terceiro). As fontes MS Sans Serif ficam ao lado
+         em /style/ (o 98.css referencia url(ms_sans_serif.woff2) relativo). -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style/98.css') }}">
+
+    <!-- Fonte do corpo/UI = MS Sans Serif autêntica (vem embutida no 98.css acima).
+         A fonte "Windows" (acento nos títulos) vem do stylesheet.css local abaixo. -->
+    <!-- Fonte "Windows" local: precisa carregar em TODAS as páginas com UI Win98 -->
+    <link rel="preload" href="{{ url_for('static', filename='fonts/Windows.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{{ url_for('static', filename='fonts/stylesheet.css') }}">
+
+    <!-- Base comum a todas as páginas -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style/base.css') }}">
+
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <!-- Efeito de tela antiga (CRT): scanlines + vignette, não bloqueia cliques -->
+    <div class="crt-overlay" aria-hidden="true"></div>
+
+    <!-- Ícones da área de trabalho: ficam SEMPRE atrás das janelas, em todas as
+         páginas, para não sumirem ao abrir uma tela (Lofi Player, Posts, etc.). -->
+    {% include 'desktop_icons.html' %}
+
+    {% block body %}{% endblock %}
+
+    {% block footer %}{% include 'footer.html' %}{% endblock %}
+
+    <!-- Maximizar/restaurar: comum a todas as janelas -->
+    <script>
+        document.querySelectorAll('.title-bar-controls button[aria-label="Maximize"]').forEach(function (btn) {
+            var win = btn.closest('.window');
+            if (!win) return;
+            btn.addEventListener('click', function () {
+                var max = win.classList.toggle('maximized');
+                btn.setAttribute('aria-label', max ? 'Restore' : 'Maximize');
+            });
+        });
+    </script>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>

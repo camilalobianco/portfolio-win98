@@ -1,0 +1,220 @@
+/* ===== Janela de boas-vindas (desktop) =====
+   Inspirada no "Welcome to Windows 98": faixa azul com o título, menu de
+   atalhos com ícones à esquerda e o conteúdo à direita. Fica acima dos ícones
+   e das janelas comuns, abaixo da taskbar (z-index 100) e dos diálogos. */
+
+.intro-window {
+    position: fixed;
+    top: calc(50% - 14px);
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 20;
+    width: 600px;
+    max-width: calc(100vw - 16px);
+    max-height: calc(100vh - 28px - 16px);
+    max-height: calc(100dvh - 28px - 16px);
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+.intro-window[hidden] { display: none; }
+
+.intro-lang {
+    overflow-y: auto;
+    min-height: 0;
+    flex: 1;
+}
+
+.intro-banner {
+    margin: 2px 2px 0;
+    padding: 14px 18px 12px;
+    color: #fff;
+    background: linear-gradient(90deg, #000080, #1084d0);
+}
+
+/* base.css pinta todo <p> de cinza-escuro; na faixa azul o texto é branco. */
+.intro-banner p { color: #fff; }
+
+.intro-hello {
+    margin: 0;
+    font-size: 12px;
+    opacity: 0.9;
+}
+
+.intro-name {
+    margin: 2px 0 4px;
+    font-family: "Windows", "Pixelated MS Sans Serif", sans-serif;
+    font-weight: normal;
+    font-size: 30px;
+    line-height: 1.1;
+    color: #fff;
+}
+
+.intro-role {
+    margin: 0;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.intro-role span { opacity: 0.7; margin: 0 2px; }
+
+.intro-body {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    grid-template-areas:
+        "menu text"
+        "menu stats"
+        "menu stack";
+    gap: 10px 14px;
+    margin: 10px 12px 4px;
+}
+
+.intro-text {
+    grid-area: text;
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Menu de atalhos: botões "flat" com ícone, como a coluna do Welcome do Win98 */
+.intro-menu {
+    grid-area: menu;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.intro-menu a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 6px;
+    color: #000;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+    border: 1px solid transparent;
+    cursor: var(--cursor-hand);
+}
+
+.intro-menu a:hover,
+.intro-menu a:focus-visible {
+    background: #000080;
+    color: #fff;
+    outline: none;
+}
+
+.intro-menu img {
+    width: 32px;
+    height: 32px;
+    image-rendering: pixelated;
+    flex-shrink: 0;
+}
+
+.intro-stats {
+    grid-area: stats;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+}
+
+.intro-stat {
+    background: #fff;
+    padding: 7px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 11px;
+    line-height: 1.35;
+    overflow: visible;
+}
+
+.intro-stat strong {
+    font-size: 16px;
+    color: #000080;
+}
+
+.intro-stack {
+    grid-area: stack;
+    margin: 0;
+    font-size: 11px;
+    color: #404040;
+}
+
+.intro-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    padding: 8px 12px 10px;
+    border-top: 1px solid #808080;
+    box-shadow: inset 0 1px #fff;
+    margin: 6px 2px 2px;
+}
+
+
+.intro-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.intro-actions button { min-width: 0; padding: 0 10px; }
+.intro-lang-btn { min-width: 36px !important; }
+.intro-lang-btn.active {
+    box-shadow: inset -1px -1px #fff, inset 1px 1px #808080,
+                inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a;
+    font-weight: bold;
+}
+
+/* Link com cara de botão do Win98 */
+.intro-pdf {
+    display: inline-flex;
+    align-items: center;
+    min-height: 23px;
+    padding: 0 10px;
+    font-size: 11px;
+    color: #000;
+    text-decoration: none;
+    background: #c0c0c0;
+    box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff,
+                inset -2px -2px #808080, inset 2px 2px #dfdfdf;
+    cursor: var(--cursor-hand);
+}
+
+.intro-pdf:active {
+    box-shadow: inset -1px -1px #fff, inset 1px 1px #0a0a0a,
+                inset -2px -2px #dfdfdf, inset 2px 2px #808080;
+}
+
+/* ===== Celular: uma coluna, menu vira grade 2x2 logo após o texto ===== */
+@media (max-width: 560px) {
+    .intro-window {
+        top: 8px;
+        transform: translateX(-50%);
+    }
+    .intro-banner { padding: 10px 12px; }
+    .intro-name { font-size: 24px; }
+    .intro-body {
+        grid-template-columns: 1fr;
+        grid-template-areas: "text" "menu" "stats" "stack";
+        margin: 8px;
+    }
+    .intro-menu {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+    .intro-menu a {
+        padding: 4px;
+        box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff,
+                    inset -2px -2px #808080, inset 2px 2px #dfdfdf;
+    }
+    .intro-menu img { width: 24px; height: 24px; }
+    .intro-footer { padding: 6px 8px 8px; }
+}

@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{# De onde o post "vem" (e para onde volta ao fechar/minimizar): páginas fixas
+   (About, Contact) voltam ao desktop, projetos à pasta Projects e o resto ao
+   My Computer. #}
+{% set is_page = post.path.startswith('pages/') %}
+{% set is_project = post.meta.get('category') == 'project' %}
+{% set back_url = '/desktop' if is_page else ('/projects' if is_project else '/home') %}
+
+{% block title %}{{ post.title }} — Camila Lobianco{% endblock %}
+
+{% block head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='style/post.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style/header.css') }}">
+{% endblock %}
+
+{% block body %}
+    <main>
+        <div class="window">
+            <div class="title-bar">
+                <div class="title-bar-text">{{ post.title if is_page else ('Projects' if is_project else 'My Computer') }}</div>
+                <div class="title-bar-controls">
+                    <button aria-label="Minimize" class="minimize" onclick="minimizePost()"></button>
+                    <button aria-label="Maximize" class="maximize"></button>
+                    <button aria-label="Close" class="close" onclick="closePost()"></button>
+                </div>
+            </div>
+            <div class="window-body">
+                <div class="scrollable">
+                    <div class="blog-post">
+                        {# Ícones Win98 servem de capa só na grade da pasta; dentro do post
+                           eles viravam um bloco de notas gigante no topo. #}
+                        {% if post.cover and not post.cover.startswith('/img/icons/') %}
+                        <img class="post-cover" src="{{post.cover}}" alt="Capa do post {{ post.title }}" decoding="async">
+                        {% endif %}
+                        {{ post.html|lazy_imgs|safe }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+{% endblock %}
+
+{% block scripts %}
+    <script>
+        function closePost() {
+            const minimizedPosts = JSON.parse(localStorage.getItem('minimizedPosts') || '[]');
+            const updatedPosts = minimizedPosts.filter(post => post.path !== '{{ post.path }}');
+            localStorage.setItem('minimizedPosts', JSON.stringify(updatedPosts));
+            window.location.href = '{{ back_url }}';
+        }
+
+        function minimizePost() {
+            const minimizedPosts = JSON.parse(localStorage.getItem('minimizedPosts') || '[]');
+
+            if (!minimizedPosts.some(post => post.path === '{{ post.path }}')) {
+                const postData = {
+                    title: '{{ post.title|replace("'", "\\'") }}',
+                    path: '{{ post.path }}',
+                    cover: '{{ post.cover|replace("'", "\\'") }}'
+                };
+                minimizedPosts.push(postData);
+                localStorage.setItem('minimizedPosts', JSON.stringify(minimizedPosts));
+            }
+
+            window.location.href = '{{ back_url }}';
+        }
+    </script>
+{% endblock %}

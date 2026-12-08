@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{# Página de uma experiência profissional (posts com group: work). O conteúdo
+   vem do frontmatter (empresa, cargo, período, resumo, números, stack) e do
+   corpo em Markdown. É só texto: o trabalho em si é propriedade das empresas. #}
+
+{% block lang %}en{% endblock %}
+{% block title %}{{ post.title }} — Camila Lobianco{% endblock %}
+
+{% block head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='style/post.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style/header.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style/projects.css') }}">
+{% endblock %}
+
+{% block body %}
+    <main>
+        <div class="window project-window">
+            <div class="title-bar">
+                <div class="title-bar-text">{{ post.title }} - Projects</div>
+                <div class="title-bar-controls">
+                    <button aria-label="Minimize" class="minimize" onclick="minimizePost()"></button>
+                    <button aria-label="Maximize" class="maximize"></button>
+                    <button aria-label="Close" class="close" onclick="closePost()"></button>
+                </div>
+            </div>
+            <div class="window-body">
+                <div class="project-toolbar">
+                    <button type="button" onclick="window.location.href='/projects'">&#8592; Projects</button>
+                </div>
+                <div class="scrollable">
+                    <article class="blog-post project-doc">
+                        <header class="project-head">
+                            <p class="project-kicker">{{ post.meta.get('company') }}</p>
+                            <h1>{{ post.title }}</h1>
+                            <p class="project-meta">{{ post.meta.get('role') }} · {{ post.meta.get('period') }}</p>
+                            {% if post.meta.get('summary') %}<p class="project-summary">{{ post.meta.get('summary') }}</p>{% endif %}
+                        </header>
+
+                        {% if post.meta.get('highlights') %}
+                        <div class="project-stats">
+                            {% for h in post.meta.get('highlights') %}
+                            <div class="project-stat sunken-panel">
+                                <strong>{{ h.value }}</strong>
+                                <span>{{ h.label }}</span>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+
+                        {{ post.html|lazy_imgs|safe }}
+
+                        {% if post.meta.get('stack') %}
+                        <div class="project-stack">
+                            <span class="project-stack-label">Stack</span>
+                            <ul>{% for t in post.meta.get('stack') %}<li>{{ t }}</li>{% endfor %}</ul>
+                        </div>
+                        {% endif %}
+
+                        <p class="project-note">Code, data and internal details belong to the company and aren't published here.</p>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </main>
+{% endblock %}
+
+{% block scripts %}
+    <script>
+        function closePost() {
+            const mp = JSON.parse(localStorage.getItem('minimizedPosts') || '[]');
+            localStorage.setItem('minimizedPosts', JSON.stringify(mp.filter(p => p.path !== '{{ post.path }}')));
+            window.location.href = '/projects';
+        }
+
+        function minimizePost() {
+            const mp = JSON.parse(localStorage.getItem('minimizedPosts') || '[]');
+            if (!mp.some(p => p.path === '{{ post.path }}')) {
+                mp.push({ title: '{{ post.title|replace("'", "\\'") }}', path: '{{ post.path }}', cover: '' });
+                localStorage.setItem('minimizedPosts', JSON.stringify(mp));
+            }
+            window.location.href = '/projects';
+        }
+    </script>
+{% endblock %}

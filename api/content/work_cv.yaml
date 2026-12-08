@@ -1,0 +1,146 @@
+# Currículo público da Camila (renderizado pela rota /work em work.html).
+# SÓ conteúdo público/profissional. NUNCA colocar aqui: pretensão salarial,
+# notas internas, telefone/e-mail pessoal. Contato fica na aba Contact.
+name: "Camila Lobianco"
+
+title:
+  pt: "Cientista de Dados"
+  en: "Data Scientist"
+
+summary:
+  pt: "Cientista de Dados com foco em machine learning de ponta a ponta — do modelo à produção — com atuação em modelagem de risco de crédito e inadimplência, MLOps no Databricks e LLMs aplicados. Experiência em empresas líderes do mercado financeiro brasileiro (Stone, BTG Pactual), além dos setores jurídico, de consultoria e educação."
+  en: "Data Scientist focused on end-to-end machine learning — from modeling through production — with a track record in credit-risk and default modeling, MLOps on Databricks, and applied LLMs. Experience at leading Brazilian financial companies (Stone, BTG Pactual), plus the legal, consulting and education sectors."
+
+experience:
+  - company: "Stone"
+    role:
+      pt: "Cientista de Dados"
+      en: "Data Scientist"
+    period:
+      pt: "jan/2025 – presente"
+      en: "Jan 2025 – Present"
+    bullets:
+      pt:
+        - "Construo modelos de risco de crédito e inadimplência (regressão logística, árvores de decisão, boosting — CatBoost/LightGBM) com codificação Weight of Evidence e tratamento de desbalanceamento (under/oversampling, SMOTE), atingindo KS de até 28% em carteiras PJ e PF."
+        - "Desenvolvi um modelo de renda presumida usado em decisões de crédito, pontuando cerca de 18 milhões de pessoas por mês."
+        - "Desenvolvi o modelo 'Farol' (cobrança preventiva), que prevê inadimplência sobre toda a base de um produto de crédito sobre recebíveis, acionando times de cobrança e relacionamento de forma proativa."
+        - "Coloco modelos em produção de ponta a ponta no Databricks — experimentação (MLflow/Experiments), Model Registry e Jobs agendados em ambiente de produção."
+        - "Construí dashboards no Databricks para monitorar a estabilidade de features e modelos ao longo do tempo, apoiando a detecção precoce de drift e degradação."
+        - "Rodei backtests em bureaus de dados externos (Equifax, Núclea e outros) para apoiar decisões de compra de dados; automatizei rotinas de volumetria, rotulagem de alvo, estabilidade e seleção de variáveis."
+        - "Trabalho diariamente com SQL e Spark em bases na escala de milhões de linhas, e experimento IA no próprio fluxo do time (benchmark humano-vs-IA de uma feature store; agente interno de base de conhecimento)."
+      en:
+        - "Build credit-risk and default models (logistic regression, decision trees, boosting — CatBoost/LightGBM) with Weight of Evidence encoding and class-imbalance handling (under/oversampling, SMOTE), reaching KS up to 28% on corporate and retail portfolios."
+        - "Built a presumed-income model used in credit decisions, scoring roughly 18 million individuals per month."
+        - "Built the 'Farol' delinquency-risk model (preventive collections), which predicts default across the entire base of a receivables-based lending product to proactively trigger collections and relationship teams."
+        - "Productionize models end-to-end in Databricks — experimentation (MLflow/Experiments), Model Registry and scheduled Job Runs in a production environment."
+        - "Built Databricks dashboards to monitor feature and model stability over time, supporting early detection of data drift and model degradation."
+        - "Ran backtests on external data bureaus (Equifax, Núclea and others) to inform data-purchasing decisions; automated data-volume, target-labeling, stability and feature-selection routines."
+        - "Work daily with SQL and Spark on datasets of millions of rows, and experiment with AI on the team's own workflow (human-vs-AI benchmark of a feature store; internal knowledge-base agent)."
+
+  - company: "Lee, Brock, Camargo Advogados"
+    role:
+      pt: "Cientista de Dados Sênior"
+      en: "Senior Data Scientist"
+    period:
+      pt: "mar/2024 – jan/2025 · remoto"
+      en: "Mar 2024 – Jan 2025 · remote"
+    bullets:
+      pt:
+        - "Concebi e construí, de ponta a ponta e sozinha, uma automação baseada em LLM (Amazon Bedrock) que lê uma petição inicial e preenche automaticamente um questionário, definindo abordagem e arquitetura do zero."
+        - "Reduzi em mais de 50% o custo unitário de cadastro e em mais de 80% o tempo, eliminando a necessidade de fornecedores terceiros."
+        - "Construí um modelo para apoiar decisões em litígios (probabilidade de ganho dado o histórico do juiz e o melhor momento para propor acordo)."
+        - "Desenvolvi o backend de execução do modelo, incluindo deploy, e dashboards de BI sobre processos jurídicos para clientes."
+      en:
+        - "Designed and built, end-to-end and solo, an LLM-based automation (Amazon Bedrock) that reads an initial legal petition and auto-fills a questionnaire — defining the approach and architecture from scratch."
+        - "Cut per-unit registration cost by over 50% and registration time by over 80%, eliminating the need for third-party vendors."
+        - "Built a model to support litigation decisions (probability of winning given a judge's history, and the best moment to propose a settlement)."
+        - "Developed the backend for model execution including deployment, and BI dashboards on legal processes for clients."
+
+  - company: "BTG Pactual"
+    role:
+      pt: "Analista de TI · Engenheira de Software"
+      en: "IT Analyst · Software Engineer"
+    period:
+      pt: "mai/2023 – mar/2024 · São Paulo"
+      en: "May 2023 – Mar 2024 · São Paulo"
+    bullets:
+      pt:
+        - "Construí e unifiquei um sistema de Open Finance para o time de Wealth Management, normalizando dados que cada banco entregava em um formato diferente."
+        - "Automatizei uma etapa manual de cadastro de carteiras feita por profissionais especializados, reduzindo-a de 30 para 2 minutos e eliminando a etapa manual."
+        - "Entreguei funcionalidades do sistema de gestão e visualização de carteiras usado por clientes de alta renda; frontend em JavaScript/React e backend em Python/Django."
+        - "Configurei CI/CD no Azure com Git, monitoramento com Datadog e testes automatizados com Postman; trabalho ágil no Azure DevOps."
+        - "Interagi diretamente com clientes e com o time comercial dentro de Wealth Management. (Entrei como estagiária e fui efetivada.)"
+      en:
+        - "Built and unified an Open Finance system for the Wealth Management team, normalizing data that each bank delivered in a different shape into an analyzable form."
+        - "Automated a manual portfolio-registration step performed by specialized staff, cutting it from 30 minutes to 2 minutes and removing the manual step entirely."
+        - "Delivered features for the portfolio management and visualization system used by high-net-worth clients; frontend in JavaScript/React, backend in Python/Django."
+        - "Configured CI/CD on Azure with Git, monitoring with Datadog and automated tests with Postman; agile work on Azure DevOps."
+        - "Interacted directly with clients and the sales team within Wealth Management. (Started as an intern and was made permanent.)"
+
+  - company: "Taqtile"
+    role:
+      pt: "Cientista de Dados (Estágio)"
+      en: "Data Scientist (Intern)"
+    period:
+      pt: "set/2022 – jan/2023 · São Paulo"
+      en: "Sep 2022 – Jan 2023 · São Paulo"
+    bullets:
+      pt:
+        - "Construí em Python um modelo de previsão de demanda (séries temporais) para um projeto de bens de consumo (Nestlé), recomendando o melhor momento para distribuidores reporem estoque."
+        - "Trabalhei lado a lado com um especialista de domínio para transformar medições em um modelo, incorporando restrições reais (espaço de estoque, tempo de transporte) e atendendo escalas de cliente muito diferentes num só modelo."
+      en:
+        - "Built a demand-forecasting (time-series) model in Python for an FMCG project (Nestlé), recommending the right moment for distributors to restock."
+        - "Partnered with a domain expert to turn physical measurements into a model, encoding real constraints (storage space, transport time) and serving very different customer scales within a single model."
+
+  - company: "Ada Tech / Let's Code"
+    role:
+      pt: "Cientista de Dados e Instrutora"
+      en: "Data Scientist & Instructor"
+    period:
+      pt: "mai/2021 – mai/2022 · São Paulo"
+      en: "May 2021 – May 2022 · São Paulo"
+    bullets:
+      pt:
+        - "Montei a área de ciência de dados do zero numa startup de educação, até a entrega de um modelo de conversão de leads (engenharia e seleção de variáveis, treino e validação — Scikit-learn, PyCaret, TensorFlow)."
+        - "Construí BI para o funil de vendas B2C e reestruturei modelos e dados quando a empresa pivotou para B2B."
+        - "Ensinei Python e Data Science a alunos; engenharia de dados com SQL, testes com PyTest e trabalho ágil no Jira."
+      en:
+        - "Stood up the data science function from scratch at an education startup, through to delivering a lead-conversion model (feature engineering and selection, training and validation — Scikit-learn, PyCaret, TensorFlow)."
+        - "Built BI for the B2C sales funnel and reworked models and data structures when the company pivoted to B2B."
+        - "Taught Python and Data Science to students; data engineering with SQL, tests with PyTest and agile work on Jira."
+
+skills:
+  - group: {pt: "Machine Learning & Data Science", en: "Machine Learning & Data Science"}
+    items: "Regressão logística, árvores de decisão, boosting (CatBoost, LightGBM, XGBoost), feature engineering e seleção, desbalanceamento (SMOTE), estatística, testes de hipótese, teste A/B, deep learning (TensorFlow, PyTorch), Scikit-learn, PyCaret, Pandas, NumPy, SciPy, Matplotlib, Plotly"
+  - group: {pt: "LLMs & NLP", en: "LLMs & NLP"}
+    items: "NLP, RAG, prompt engineering (aplicado), Amazon Bedrock"
+  - group: {pt: "Engenharia de Dados & MLOps", en: "Data Engineering & MLOps"}
+    items: "ETL, Databricks, Spark/PySpark, feature stores, data pipelines, orquestração (Airflow), Trino, MLflow, deploy e monitoramento de modelos, CI/CD, versionamento"
+  - group: {pt: "Dashboards & Visualização", en: "Dashboards & Visualization"}
+    items: "Power BI, Looker, Databricks dashboards, Matplotlib, Plotly"
+  - group: {pt: "Cloud", en: "Cloud"}
+    items: "AWS, GCP, Azure"
+  - group: {pt: "Engenharia de Software", en: "Software Engineering"}
+    items: "Python, SQL, NoSQL, React, JavaScript, Django, Postman, Datadog, PyTest"
+  - group: {pt: "Ferramentas & Métodos", en: "Tools & Methods"}
+    items: "Git, Jira, Agile, Azure DevOps, CRISP-DM"
+  - group: {pt: "Domínio", en: "Domain"}
+    items: "Risco de crédito e inadimplência, Open Finance / dados financeiros, conformidade e governança de dados (LGPD)"
+
+education:
+  institution: "Escola Politécnica da Universidade de São Paulo (Poli-USP)"
+  degree: {pt: "Engenharia de Computação", en: "Computer Engineering"}
+  period: {pt: "2019 – 2023", en: "2019 – 2023"}
+  items:
+    - {pt: "Menção honrosa no Trabalho de Conclusão de Curso (TCC).", en: "Honorable mention for the undergraduate thesis."}
+    - {pt: "Monitora de Algoritmos e Estruturas de Dados.", en: "Teaching assistant for Algorithms and Data Structures."}
+    - {pt: "Membro do Grupo Turing (grupo de IA dos alunos da USP) — busca de parcerias e patrocínio com empresas.", en: "Member of Grupo Turing (USP's student AI group) — sought partnerships and sponsorship from companies."}
+
+awards:
+  - {pt: "Big Data Hackathon (USP × UFMG) — 2º lugar (2020)", en: "Big Data Hackathon (USP × UFMG) — 2nd place (2020)"}
+  - {pt: "Hackathon Klabin & SENEC — 3º lugar (2020)", en: "Klabin & SENEC Hackathon — 3rd place (2020)"}
+  - {pt: "Google Mind The Gap — participante (primeira edição)", en: "Google Mind The Gap — participant (first edition)"}
+
+languages:
+  - {pt: "Inglês — fluente (contexto profissional/técnico)", en: "English — fluent (professional/technical contexts)"}
+  - {pt: "Português — nativo", en: "Portuguese — native"}

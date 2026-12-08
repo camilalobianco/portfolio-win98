@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block title %}My Computer — Camila Lobianco{% endblock %}
+
+{% block head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='style/home.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style/header.css') }}">
+{% endblock %}
+
+{% block body %}
+    <main>
+        <div class="window">
+            <div class="title-bar">
+                <div class="title-bar-text">My Computer</div>
+                <div class="title-bar-controls">
+                    <button aria-label="Minimize" class="minimize" onclick="minimizePost()"></button>
+                    <button aria-label="Maximize" class="maximize"></button>
+                    <button aria-label="Close" class="close" onclick="closePost()"></button>
+                </div>
+            </div>
+            <div class="window-body">
+                <div class="posts-container">
+                    <div class="posts-grid">
+                        {% for article in articles %}
+                            <div class="post-item">
+                                <img class="post-image" src="{{article.cover}}" alt="Capa do post {{ article.title }}" loading="lazy" decoding="async">
+                                <p class="post-title">{{ article.title }}</p>
+                                <button class="post-button" onclick="window.location.href='{{ url_for('page', path=article.path) }}'">Read more</button>
+                            </div>
+                        {% endfor %}
+                        {# O Lofi Player saiu do desktop e mora aqui, junto do lado pessoal. #}
+                        <div class="post-item">
+                            <img class="post-image" src="/img/icons/cd_audio_cd_a-4.png" alt="" style="image-rendering:pixelated">
+                            <p class="post-title">Songs (Lofi Player)</p>
+                            <button class="post-button" onclick="window.location.href='/songs'">Open</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+{% endblock %}
+
+{% block scripts %}
+    <script>
+        // A janela "Posts" é uma janela-página: minimiza/restaura via a url /home
+        function minimizePost() {
+            const minimizedPosts = JSON.parse(localStorage.getItem('minimizedPosts') || '[]');
+            if (!minimizedPosts.some(p => p.url === '/home')) {
+                minimizedPosts.push({ title: 'My Computer', path: 'home', url: '/home', cover: '' });
+                localStorage.setItem('minimizedPosts', JSON.stringify(minimizedPosts));
+            }
+            window.location.href = '/desktop';
+        }
+
+        function closePost() {
+            const minimizedPosts = JSON.parse(localStorage.getItem('minimizedPosts') || '[]');
+            const updated = minimizedPosts.filter(p => p.url !== '/home');
+            localStorage.setItem('minimizedPosts', JSON.stringify(updated));
+            window.location.href = '/desktop';
+        }
+    </script>
+{% endblock %}

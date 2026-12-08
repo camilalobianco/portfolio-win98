@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block lang %}pt-br{% endblock %}
+
+{% block title %}404 - Página não encontrada{% endblock %}
+
+{% block head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='style/footer.css') }}">
+    <style>
+        body {
+            background-color: #008080;
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            max-width: none;
+            padding: 16px;
+        }
+        .not-found-window {
+            width: 340px;
+            max-width: 100%;
+        }
+        .not-found-body {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .not-found-body img {
+            width: 32px;
+            height: 32px;
+            image-rendering: pixelated;
+            flex-shrink: 0;
+        }
+        .not-found-actions {
+            margin-top: 16px;
+            text-align: right;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+    <div class="window not-found-window">
+        <div class="title-bar">
+            <div class="title-bar-text">Erro</div>
+            <div class="title-bar-controls">
+                <button aria-label="Close" onclick="window.location.href='/desktop'"></button>
+            </div>
+        </div>
+        <div class="window-body">
+            <div class="not-found-body">
+                <img src="/img/icons/msg_error-0.png" alt="Erro">
+                <div>
+                    <p><strong>Erro 404</strong></p>
+                    <p>A página que você procura não pôde ser encontrada.</p>
+                </div>
+            </div>
+            <div class="not-found-actions">
+                <button onclick="window.location.href='/desktop'">OK</button>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{# Página 404 não tem taskbar/rodapé — desliga o footer herdado do base #}
+{% block footer %}{% endblock %}

@@ -1,0 +1,29 @@
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    font-family: "Pixelated MS Sans Serif", Arial, sans-serif;
+    background-color: #008080;
+    overflow: hidden;
+    -moz-user-select: none;
+    -webkit-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+main {
+    height: calc(100vh - 28px);
+    height: calc(100dvh - 28px);
+    overflow: hidden;
+}
+
+.desktop {
+    height: 100%;
+    overflow: auto;
+    position: relative;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Os estilos de .icon-grid / .desktop-icon agora são globais (base.css),
+   porque os ícones aparecem em todas as páginas, não só no desktop. */
